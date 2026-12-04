@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { createWriteStream } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -17,7 +18,7 @@ async function* generateRows() {
   yield 'order_id,customer_id,order_date,order_amount,status\n';
 
   for (let index = 1; index <= recordCount; index += 1) {
-    const orderId = `ORD-${String(index).padStart(6, '0')}`;
+    const orderId = randomUUID();
     const customerId = `CUST-${String(((index - 1) % 2000) + 1).padStart(4, '0')}`;
     const orderDate = new Date(startDate + ((index - 1) % 365) * dayMs).toISOString();
     const amountCents = 1500 + ((index * 7919) % 500_000);

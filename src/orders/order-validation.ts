@@ -1,5 +1,6 @@
 import type { Order } from './order.types.js';
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const IDENTIFIER = /^[A-Za-z0-9_-]{1,64}$/;
 const AMOUNT = /^\d{1,12}(?:\.\d{1,2})?$/;
 const REQUIRED_COLUMNS = ['order_id', 'customer_id', 'order_date', 'order_amount', 'status'];
@@ -34,8 +35,8 @@ export function validateOrderRow(record: Record<string, unknown>): OrderValidati
   const orderAmount = value('order_amount');
   const status = value('status');
 
-  if (!IDENTIFIER.test(orderId)) {
-    issues.push({ field: 'order_id', message: 'must be 1-64 letters, digits, "_" or "-"' });
+  if (!UUID.test(orderId)) {
+    issues.push({ field: 'order_id', message: 'must be a valid UUID' });
   }
   if (!IDENTIFIER.test(customerId)) {
     issues.push({ field: 'customer_id', message: 'must be 1-64 letters, digits, "_" or "-"' });

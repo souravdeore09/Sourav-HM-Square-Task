@@ -59,9 +59,9 @@ curl -X POST http://localhost:3000/upload-orders \
   -F 'file=@./sample-data/orders.csv;type=text/csv'
 ```
 
-Required columns are `order_id`, `customer_id`, `order_date`, `order_amount`, and `status`. The assessment typo `order_amout` and the header `amount` are accepted as aliases for `order_amount`. Invalid rows are logged and skipped; malformed CSV records are also skipped. File uploads are limited to 50 MB and staged to disk rather than held in memory.
+Required columns are `order_id`, `customer_id`, `order_date`, `order_amount`, and `status`. `order_id` must be a UUID. The assessment typo `order_amout` and the header `amount` are accepted as aliases for `order_amount`. Invalid rows are logged and skipped; malformed CSV records are also skipped. File uploads are limited to 50 MB and staged to disk rather than held in memory.
 
-The [sample CSV](./sample-data/orders.csv) contains 10,000 valid, deterministic order rows. Regenerate it with `npm run generate:orders`. After the worker completes, the job-status response should report 10,000 total, valid, and inserted rows on a clean database.
+The [sample CSV](./sample-data/orders.csv) contains 10,000 valid order rows with UUID order IDs. Regenerate it with `npm run generate:orders`; each generated order ID is a UUID v4. After the worker completes, the job-status response should report 10,000 total, valid, and inserted rows on a clean database.
 
 The source file is streamed to GCS first, then read back by the worker as a stream for parsing. Valid rows are written in batches (default 500) using parameterized PostgreSQL statements and one transaction per shard per batch. Repeated order IDs on their routed shard are ignored, making retries safe.
 
@@ -78,8 +78,8 @@ Poll the job endpoint with the `jobId` returned by `POST /upload-orders` to retr
 
 ```csv
 order_id,customer_id,order_date,order_amount,status
-ORD-001,CUST-001,2025-01-15T10:30:00Z,125.50,processing
-ORD-002,CUST-001,2025-01-16T12:00:00Z,42.00,shipped
+550e8400-e29b-41d4-a716-446655440000,CUST-001,2025-01-15T10:30:00Z,125.50,processing
+550e8400-e29b-41d4-a716-446655440001,CUST-001,2025-01-16T12:00:00Z,42.00,shipped
 ```
 
 ## Sharding design

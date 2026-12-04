@@ -23,7 +23,7 @@ export class OrdersController {
 
   @Get(':orderId')
   @ApiOperation({ summary: 'Find an order by ID across all shards' })
-  @ApiParam({ name: 'orderId', example: 'ORD-000001' })
+  @ApiParam({ name: 'orderId', format: 'uuid', example: '550e8400-e29b-41d4-a716-446655440000' })
   @ApiOkResponse({
     description: 'Order and shard that contains it.',
     schema: {
@@ -32,7 +32,11 @@ export class OrdersController {
         order: {
           type: 'object',
           properties: {
-            orderId: { type: 'string', example: 'ORD-000001' },
+            orderId: {
+              type: 'string',
+              format: 'uuid',
+              example: '550e8400-e29b-41d4-a716-446655440000',
+            },
             customerId: { type: 'string', example: 'CUST-0001' },
             orderDate: { type: 'string', format: 'date-time' },
             orderAmount: { type: 'string', example: '125.50' },
