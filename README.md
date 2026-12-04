@@ -63,8 +63,6 @@ Required columns are `order_id`, `customer_id`, `order_date`, `order_amount`, an
 
 The [sample CSV](./sample-data/orders.csv) contains 10,000 valid, deterministic order rows. Regenerate it with `npm run generate:orders`. After the worker completes, the job-status response should report 10,000 total, valid, and inserted rows on a clean database.
 
-Use [orders-edge-cases.csv](./sample-data/orders-edge-cases.csv) to check duplicate and invalid-row handling; on a clean database, it should report 6 total rows, 4 inserted, 1 duplicate, and 1 rejected.
-
 The source file is streamed to GCS first, then read back by the worker as a stream for parsing. Valid rows are written in batches (default 500) using parameterized PostgreSQL statements and one transaction per shard per batch. Repeated order IDs on their routed shard are ignored, making retries safe.
 
 Other endpoints:
