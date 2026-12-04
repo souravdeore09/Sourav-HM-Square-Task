@@ -1,0 +1,64 @@
+name: hm-square-orders
+
+x-postgres: &postgres
+  image: postgres:16-alpine
+  restart: unless-stopped
+  environment:
+    POSTGRES_USER: orders
+    POSTGRES_PASSWORD: orders_dev
+  healthcheck:
+    test: ['CMD-SHELL', 'pg_isready -U orders -d "$${POSTGRES_DB}"']
+    interval: 2s
+    timeout: 3s
+    retries: 30
+
+services:
+  postgres-shard-0:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: orders_dev
+      POSTGRES_DB: orders_shard_0
+    ports:
+      - '5433:5432'
+    volumes:
+      - shard-0-data:/var/lib/postgresql/data
+
+  postgres-shard-1:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: orders_dev
+      POSTGRES_DB: orders_shard_1
+    ports:
+      - '5434:5432'
+    volumes:
+      - shard-1-data:/var/lib/postgresql/data
+
+  postgres-shard-2:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: orders_dev
+      POSTGRES_DB: orders_shard_2
+    ports:
+      - '5435:5432'
+    volumes:
+      - shard-2-data:/var/lib/postgresql/data
+
+  postgres-shard-3:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: orders_dev
+      POSTGRES_DB: orders_shard_3
+    ports:
+      - '5436:5432'
+    volumes:
+      - shard-3-data:/var/lib/postgresql/data
+
+volumes:
+  shard-0-data:
+  shard-1-data:
+  shard-2-data:
+  shard-3-data:
