@@ -20,6 +20,8 @@ async function bootstrap(): Promise<void> {
   SwaggerModule.setup('api/docs', app, document);
 
   await app.listen(config.port);
+  console.log(`🚀 Application is running on: http://localhost:${config.port}`);
+  console.log(`📚 Swagger documentation: http://localhost:${config.port}/api/docs`);
 }
 
 await bootstrap();
